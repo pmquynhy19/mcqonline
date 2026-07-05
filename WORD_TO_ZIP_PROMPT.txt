@@ -1,0 +1,47 @@
+Hay chuyen file Word de thi va file dap an nay thanh 1 goi ZIP de upload len web thi.
+
+Yeu cau file ZIP:
+- Ben trong ZIP phai co file exam.json o ngoai cung.
+- Neu de co hinh, tao thu muc assets va dua tat ca hinh vao do.
+- Trong exam.json, cau nao co hinh thi ghi: "images": ["assets/ten_hinh.png"].
+- Khong dat mat khau cho ZIP.
+
+Cau truc exam.json:
+{
+  "exam_name": "TEN_BAI_THI",
+  "duration_minutes": 45,
+  "questions": [
+    {
+      "label": "Cau 1",
+      "type": "multiple_choice",
+      "question": "Noi dung cau hoi",
+      "choices": ["A", "B", "C", "D"],
+      "answer": "A",
+      "images": []
+    },
+    {
+      "label": "Cau 2",
+      "type": "true_false_group",
+      "question": "Noi dung cau hoi dung/sai",
+      "statements": ["Y a", "Y b", "Y c", "Y d"],
+      "answer": ["D", "S", "D", "S"],
+      "images": []
+    },
+    {
+      "label": "Cau 3",
+      "type": "fill_blank",
+      "question": "Noi dung cau hoi dien khuyet",
+      "answer": "dap an",
+      "images": []
+    }
+  ]
+}
+
+Quy tac:
+- Chi lay dap an dung tu file dap an.
+- Giu dung thu tu cau hoi trong file Word.
+- Cau ABCD dung type "multiple_choice".
+- Cau dung/sai gom 4 y dung type "true_false_group".
+- Cau dien khuyet dung type "fill_blank".
+- Moi cau luon co truong images, neu khong co hinh thi de [].
+- Chi tra ve file ZIP hoan chinh.

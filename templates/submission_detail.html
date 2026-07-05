@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiet bai nop</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1 class="title">{{ submission.student_name }}</h1>
+      <p>
+        B&#224;i thi: <b>{{ submission.exam_name }}</b><br>
+        Th&#7901;i gian: <b>{{ submission.submitted_at }}</b><br>
+        &#272;i&#7875;m: <b>{{ submission.score }}/{{ submission.max_score }}</b>
+      </p>
+      <p><a href="/admin">Quay l&#7841;i danh s&#225;ch</a></p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>C&#226;u</th>
+            <th>Lo&#7841;i</th>
+            <th>Tr&#7843; l&#7901;i</th>
+            <th>&#272;&#225;p &#225;n</th>
+            <th>K&#7871;t qu&#7843;</th>
+            <th>&#272;i&#7875;m</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in review %}
+          <tr>
+            <td>{{ item.label }}</td>
+            <td>{{ item.type }}</td>
+            <td>{{ item.selected }}</td>
+            <td>{{ item.correct }}</td>
+            <td><b>{{ item.result }}</b></td>
+            <td>{{ item.score }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

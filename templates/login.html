@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dang nhap giao vien</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap start">
+    <section class="card">
+      <h1 class="title">&#272;&#259;ng nh&#7853;p gi&#225;o vi&#234;n</h1>
+      {% if error %}<p style="color:#b42318"><b>{{ error }}</b></p>{% endif %}
+      <form method="post">
+        <label><b>M&#7853;t kh&#7849;u gi&#225;o vi&#234;n</b></label>
+        <p><input type="text" name="password" autocomplete="off"></p>
+        <button class="btn">&#272;&#259;ng nh&#7853;p</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

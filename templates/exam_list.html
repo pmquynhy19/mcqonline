@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh sach bai thi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1 class="title">Danh s&#225;ch b&#224;i thi</h1>
+      <p class="muted">Ch&#7885;n b&#224;i thi gi&#225;o vi&#234;n &#273;&#227; g&#7917;i.</p>
+      <table class="table">
+        <thead><tr><th>B&#224;i thi</th><th>Th&#7901;i gian</th><th>V&#224;o thi</th></tr></thead>
+        <tbody>
+          {% for exam in exams %}
+          <tr>
+            <td><b>{{ exam.name }}</b></td>
+            <td>{{ exam.duration_minutes }} ph&#250;t</td>
+            <td><a class="btn" href="/exam/{{ exam.slug }}">B&#7855;t &#273;&#7847;u</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quan ly bai thi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1 class="title">Qu&#7843;n l&#253; b&#224;i thi</h1>
+      {% if message %}<p style="color:#087443"><b>{{ message }}</b></p>{% endif %}
+      {% if errors %}
+        <div style="color:#b42318">
+          {% for error in errors %}<p><b>{{ error }}</b></p>{% endfor %}
+        </div>
+      {% endif %}
+      <h2>T&#7841;o &#273;&#7873; t&#7915; file Word</h2>
+      <form method="post" action="/admin/upload-word" enctype="multipart/form-data" class="admin-actions">
+        <input type="file" name="word_file" accept=".docx">
+        <input type="text" name="exam_name" placeholder="T&#234;n b&#224;i thi">
+        <input type="number" name="duration_minutes" min="1" value="45" title="Th&#7901;i gian l&#224;m b&#224;i">
+        <button class="btn" type="submit">Upload Word</button>
+      </form>
+      <p class="muted">App s&#7869; &#273;&#7885;c ph&#7847;n ch&#7919;, t&#7841;o b&#7843;n nh&#225;p, r&#7891;i gi&#225;o vi&#234;n d&#225;n h&#236;nh v&#224;o c&#226;u c&#243; &#7843;nh.</p>
+
+      <h2>Upload g&#243;i ZIP</h2>
+      <form method="post" enctype="multipart/form-data" class="admin-actions">
+        <input type="file" name="exam_file" accept=".zip">
+        <button class="btn" type="submit">Upload &#273;&#7873; m&#7899;i</button>
+        <a class="btn secondary" href="/admin/logout">&#272;&#259;ng xu&#7845;t</a>
+      </form>
+      <p class="muted">Upload 1 file ZIP do AI t&#7841;o t&#7915; Word. Trong ZIP c&#243; exam.json v&#224; th&#432; m&#7909;c assets n&#7871;u &#273;&#7873; c&#243; h&#236;nh.</p>
+    </section>
+
+    <section class="card">
+      <h2>Danh s&#225;ch b&#224;i thi</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>T&#234;n b&#224;i thi</th>
+            <th>Link h&#7885;c sinh</th>
+            <th>Tr&#7841;ng th&#225;i</th>
+            <th>B&#224;i n&#7897;p</th>
+            <th>Thao t&#225;c</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exam in exams %}
+          <tr>
+            <td>{{ exam.id }}</td>
+            <td><b>{{ exam.name }}</b><br><span class="muted">{{ exam.created_at }}</span></td>
+            <td><a href="/exam/{{ exam.slug }}" target="_blank">{{ request.url_root }}exam/{{ exam.slug }}</a></td>
+            <td>{{ "Mo" if exam.is_open else "Dong" }}</td>
+            <td>{{ exam.submission_count }}</td>
+            <td>
+              <form method="post" action="/admin/exam/{{ exam.id }}/toggle" style="display:inline">
+                <button class="btn secondary" type="submit">{{ "Dong" if exam.is_open else "Mo" }}</button>
+              </form>
+              <a class="btn secondary" href="/admin?exam={{ exam.id }}">Xem k&#7871;t qu&#7843;</a>
+              <a class="btn" href="/admin/export.xlsx?exam={{ exam.id }}">Xu&#7845;t Excel</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>K&#7871;t qu&#7843; h&#7885;c sinh</h2>
+      <div class="admin-actions">
+        <a class="btn" href="/admin/export.xlsx{% if selected_exam %}?exam={{ selected_exam }}{% endif %}">Xu&#7845;t Excel danh s&#225;ch &#273;ang xem</a>
+        <a class="btn secondary" href="/admin">Xem t&#7845;t c&#7843;</a>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>B&#224;i thi</th>
+            <th>Th&#7901;i gian</th>
+            <th>H&#7885;c sinh</th>
+            <th>&#272;i&#7875;m</th>
+            <th>&#272;&#227; tr&#7843; l&#7901;i</th>
+            <th>Chi ti&#7871;t</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in submissions %}
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.exam_name }}</td>
+            <td>{{ item.submitted_at }}</td>
+            <td>{{ item.student_name }}</td>
+            <td><b>{{ item.score }}/{{ item.max_score }}</b></td>
+            <td>{{ item.answered }}</td>
+            <td><a href="/admin/submission/{{ item.id }}">Xem</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

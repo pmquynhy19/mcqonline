@@ -1,0 +1,29 @@
+{
+  "exam_name": "KT12_DOT1",
+  "duration_minutes": 45,
+  "questions": [
+    {
+      "label": "Phan I - Cau 1",
+      "type": "multiple_choice",
+      "question": "Noi dung cau hoi ABCD",
+      "choices": ["Dap an A", "Dap an B", "Dap an C", "Dap an D"],
+      "answer": "A",
+      "images": []
+    },
+    {
+      "label": "Phan II - Cau 1",
+      "type": "true_false_group",
+      "question": "Noi dung cau hoi dung/sai",
+      "statements": ["Y a", "Y b", "Y c", "Y d"],
+      "answer": ["Đ", "S", "Đ", "S"],
+      "images": []
+    },
+    {
+      "label": "Phan III - Cau 1",
+      "type": "fill_blank",
+      "question": "Noi dung cau hoi dien khuyet",
+      "answer": "123",
+      "images": []
+    }
+  ]
+}
